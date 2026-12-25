@@ -1,0 +1,3 @@
+is_night,orders,net_revenue,rider_cost,packaging_cost,contribution_before_store_cost,night_store_cost,total_contribution,contribution_margin_per_order
+False,144383,19736432.5542,5026270.0,1010681.0,13699481.5542,0.0,13699481.5542,94.88292634312903
+True,29343,3253201.9488,1701894.0,205401.0,1345906.9488000001,2060800.0,-714893.0511999999,-24.363325195106153

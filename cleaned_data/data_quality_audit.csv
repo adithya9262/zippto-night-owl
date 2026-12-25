@@ -1,0 +1,9 @@
+metric,count
+Raw order rows,340249
+Raw UTC timestamp rows,102224
+Duplicate rows removed,3702
+Test rows excluded,900
+Final delivered orders,316981
+Final refund rows,10005
+Unique refund IDs,10005
+Unmatched refund rows,0

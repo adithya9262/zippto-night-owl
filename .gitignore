@@ -1,0 +1,26 @@
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Raw input datasets
+orders.csv
+customers.csv
+experiment_assignment.csv
+riders.csv
+stores.csv
+
+# Row-level cleaned datasets
+cleaned_data/cleaned_delivered_orders.csv
+cleaned_data/cleaned_refunds.csv
+cleaned_data/experiment_customer_results.csv
+
+# Temporary files
+=
+.DS_Store
