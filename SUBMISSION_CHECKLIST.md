@@ -12,15 +12,15 @@
 
 | # | Deliverable | Status | Evidence |
 |---:|---|---|---|
-| 1 | Answers to Q1–Q12 with definitions, calculations and sources | Done | [`ANALYTICAL_ANSWERS.md`](ANALYTICAL_ANSWERS.md) — all 12 answers, exact pandas calculations (no fabricated SQL), reconciliation section |
-| 2 | Unit-economics documentation | Done | [`UNIT_ECONOMICS.md`](UNIT_ECONOMICS.md) — cost inputs, refund/discount rules, fixed-cost allocation, aggregate/per-order waterfalls, city economics |
-| 3 | Experiment analysis | Done | [`EXPERIMENT_ANALYSIS.md`](EXPERIMENT_ANALYSIS.md) — assignment integrity, causal vs descriptive metrics, CIs/p-values, novelty fade, balance, limitations, recommendation |
-| 4 | Improved interactive dashboard | Done | [`app.py`](app.py) + `cleaned_data/dashboard_orders.parquet` — 7 sections, 7 ECharts charts, filters, validated independent sections, accessible alt text, Indian digit grouping |
-| 5 | CFO decision memo | Done | [`CFO_DECISION_MEMO.md`](CFO_DECISION_MEMO.md) — no blanket free-delivery expansion; protect Bengaluru/Mumbai; fix/reconsider Gurugram/Hyderabad |
-| 6 | AI judgment note | Done | [`AI_JUDGMENT.md`](AI_JUDGMENT.md) — where AI helped, verification steps, and one caught/corrected error with exact figures |
-| 7 | Rewritten README / landing page | Done | [`README.md`](README.md) — headline findings, Q1–Q12 summary, methodology, how to run, reproduction, limitations, deployment steps, document links |
+| 1 | Answers to Q1–Q12 with definitions, calculations and sources | Done | [`ANALYTICAL_ANSWERS.md`](https://github.com/adithya9262/zippto-night-owl/blob/main/ANALYTICAL_ANSWERS.md) — all 12 answers, exact pandas calculations (no fabricated SQL), reconciliation section |
+| 2 | Unit-economics documentation | Done | [`UNIT_ECONOMICS.md`](https://github.com/adithya9262/zippto-night-owl/blob/main/UNIT_ECONOMICS.md) — cost inputs, refund/discount rules, fixed-cost allocation, aggregate/per-order waterfalls, city economics |
+| 3 | Experiment analysis | Done | [`EXPERIMENT_ANALYSIS.md`](https://github.com/adithya9262/zippto-night-owl/blob/main/EXPERIMENT_ANALYSIS.md) — assignment integrity, causal vs descriptive metrics, CIs/p-values, novelty fade, balance, limitations, recommendation |
+| 4 | Improved interactive dashboard | Done | [`app.py`](https://github.com/adithya9262/zippto-night-owl/blob/main/app.py) + `cleaned_data/dashboard_orders.parquet` — 7 sections, 7 ECharts charts, filters, validated independent sections, accessible alt text, Indian digit grouping |
+| 5 | CFO decision memo | Done | [`CFO_DECISION_MEMO.md`](https://github.com/adithya9262/zippto-night-owl/blob/main/CFO_DECISION_MEMO.md) — no blanket free-delivery expansion; protect Bengaluru/Mumbai; fix/reconsider Gurugram/Hyderabad |
+| 6 | AI judgment note | Done | [`AI_JUDGMENT.md`](https://github.com/adithya9262/zippto-night-owl/blob/main/AI_JUDGMENT.md) — where AI helped, verification steps, and one caught/corrected error with exact figures |
+| 7 | Rewritten README / landing page | Done | [`README.md`](https://github.com/adithya9262/zippto-night-owl/blob/main/README.md) — complete A–P structure: project overview, prominent submission links, table of contents, business problem, objectives, dataset overview, tech stack, validated key findings, unit economics, experiment analysis, dashboard features, repository structure, Linux install/run commands, testing/validation results, limitations and all 7 supporting-doc links |
 | 8 | Automated tests and validation | Done | `validate_project.py` (201 checks) and `tests/test_app.py` (7 AppTest tests) — results in Section 4 |
-| 9 | Git commit and GitHub push | Done via final submission commit | Branch `main`, remote `https://github.com/adithya9262/zippto-night-owl`; no force-push, no history rewrite. Final commit SHA is reported in the hand-off response and `git log -1`. |
+| 9 | Git commit and GitHub push | Done | Branch `main`, remote `https://github.com/adithya9262/zippto-night-owl`; final submission commit pushed to `origin/main`; no force-push, no history rewrite. Final commit SHA is reported in the hand-off response and `git log -1`. |
 | 10 | Submission checklist | Done | This file |
 
 ---
@@ -35,7 +35,7 @@
 | **M4 — Free-delivery experiment (Q12)** | Complete | `analysis_q12.py`, `analysis_q12_stats.py`, `analysis_q12_randomization.py`, `analysis_q12_balance.py`, `analysis_q12_weekly.py`, `analysis_q12_economics.py`; `EXPERIMENT_ANALYSIS.md`. All 42,000 assigned customers retained (33,032 zero-order); frequency +14.85% (p = 1.66e-10), conversion +0.35 pp (p = 0.377, not significant), variable contribution/user −₹12.73 (p = 7.31e-54), weekly lift +36.57% → −0.03%. |
 | **M5 — Streamlit dashboard** | Complete | `app.py`, `.streamlit/config.toml`, `requirements.txt`, `prepare_dashboard_data.py`, `cleaned_data/dashboard_orders.parquet`. Verified with headless AppTest (7 tests), seeded filter sweep (all cities/bands/groups/weeks, empty filters, combined filters, customer/order search), and light/dark browser screenshots. See `tests/test_app.py` and Section 4. |
 | **M6 — Decision memo, README and AI judgment** | Complete | `CFO_DECISION_MEMO.md`, `README.md`, `AI_JUDGMENT.md`. Recommendation: do not expand blanket free delivery; narrow/stop and target tests with contribution guardrails. AI note records caught error (old `net_gmv = gmv − discount` and missing refunds; old experiment AOVs ~₹463.57/₹464.81 vs validated ₹474.54/₹475.54). |
-| **M7 — Reproducibility, validation and submission hygiene** | Complete | Full pipeline reproduced all 14 `cleaned_data/` files byte-identically in a temporary copy (source `cleaned_data/` not overwritten by tests). `py_compile` passed; `validate_project.py` 201/201 PASS; `unittest discover -s tests -v` 7/7 PASS. Raw datasets, row-level cleaned CSVs, `.venv/`, backups, `inspect_data.py` scratch and secrets excluded from Git via `.gitignore` / explicit staging. |
+| **M7 — Reproducibility, validation and submission hygiene** | Complete | Full pipeline reproduced all 14 `cleaned_data/` files byte-identically in a temporary copy from raw inputs (re-verified 27 December 2026; source `cleaned_data/` not overwritten by tests). `py_compile` passed; `validate_project.py` 201/201 PASS; `unittest discover -s tests -v` 7/7 PASS; live dashboard 28/28 checks PASS. Raw datasets, row-level cleaned CSVs, `.venv/`, backups, `inspect_data.py` scratch and secrets excluded from Git via `.gitignore` / explicit staging. |
 
 ---
 
@@ -59,6 +59,8 @@
 
 **Unchanged validated outputs:** all 10 committed CSV outputs (plus the dashboard parquet) in `cleaned_data/` remain unchanged from the validated analysis.
 
+**Final audit update (27 December 2026):** `README.md` was restructured to the mandatory A–P format and updated with the verified live dashboard and exact submission links; this checklist was updated to reconcile live deployment status, verification evidence and matching submission URLs. No analysis scripts, tests, dashboard code or validated outputs were changed.
+
 ---
 
 ## 4. Exact validation and test results
@@ -68,8 +70,10 @@
 | Project validation | `.venv/bin/python validate_project.py` | **201 checks run, 201 passed, 0 failed** — `ALL VALIDATION CHECKS PASSED` |
 | Dashboard tests | `.venv/bin/python -m unittest discover -s tests -v` | **7 tests run, 7 passed, 0 failed** (`OK`) |
 | Python compilation | `.venv/bin/python -m py_compile app.py prepare_dashboard_data.py validate_project.py tests/test_app.py clean_data.py analysis_q1_q5.py analysis_q6_q7.py analysis_q8_q9.py analysis_q12.py analysis_q12_stats.py analysis_q12_randomization.py analysis_q12_balance.py analysis_q12_weekly.py analysis_q12_economics.py` | Passed (`exit 0`) |
-| Pipeline reproduction | Full clean → analyses → `prepare_dashboard_data.py` in temp copy | All 14 `cleaned_data/` files reproduced byte-identically (verified during preparation; validated project outputs untouched) |
+| Pipeline reproduction | Full clean → analyses → `prepare_dashboard_data.py` in temp copy | All 14 `cleaned_data/` files reproduced byte-identically (re-verified 27 December 2026; validated project outputs untouched) |
 | Live local app smoke test | `streamlit run app.py --server.headless=true` + headless browser | App served, no exceptions, all 7 charts rendered and layout verified in light and dark themes |
+| Live Streamlit dashboard | Headless Chrome against `https://zippto-nightowl-adithya.streamlit.app/` (27 December 2026, 13:14 UTC) | **28/28 checks passed** — title, 7 sections, 12 metrics, 7 ECharts charts, 10 dataframes, validated headline/Q6/Q7/Q12 figures; no runtime errors/tracebacks |
+| Link and submission URL audit | Required-file, README anchor/doc-link, submission URL, obsolete-URL, credential-pattern and GitHub `main` path checks | Passed — README and checklist contain matching exact submission links; all GitHub file links use `main` and valid paths; no obsolete dashboard URL |
 
 AppTest coverage (`tests/test_app.py`):
 1. Default dashboard matches validated headline KPIs, Q6 day/night table, Q7 city table, experiment table, 7 ECharts charts, and Q1–Q12 reference table.
@@ -105,21 +109,22 @@ The submission focuses on the 12 required questions and the required dashboard, 
 
 ## 6. GitHub and deployment status
 
-- **Repository:** `https://github.com/adithya9262/zippto-night-owl`
+| Submission resource | Exact URL |
+|---|---|
+| **Live Streamlit dashboard** | **https://zippto-nightowl-adithya.streamlit.app/** |
+| **GitHub repository (`main`)** | **https://github.com/adithya9262/zippto-night-owl** |
+| **Analytical report (Q1–Q12)** | **https://github.com/adithya9262/zippto-night-owl/blob/main/ANALYTICAL_ANSWERS.md** |
+
 - **Branch:** `main`
 - **Git author/account verified:** `adithya9262` (`gh auth status`)
-- **History policy:** normal commit(s) only; no force-push, no history rewrite, no fabricated commit dates or deployment claims
-- **Pushed to GitHub:** this submission commit is pushed to `origin/main`; verify exact SHA with `git log -1 --format='%H %s'` and remote contents with `gh repo view adithya9262/zippto-night-owl`
-- **Live Streamlit URL:** **not deployed from this workspace.** No Streamlit Community Cloud deployment can be created without interactive Streamlit Cloud sign-in; no live URL is claimed.
+- **History policy:** normal commits only; no force-push, no history rewrite, no fabricated commit dates or deployment claims
+- **Pushed to GitHub:** the final submission commit is pushed to `origin/main`; verify the exact SHA with `git log -1 --format='%H %s'` (also reported in the hand-off response) and remote contents with `gh repo view adithya9262/zippto-night-owl`
+- **Live dashboard status (verified 27 December 2026 at 13:14 UTC):** publicly accessible at the exact URL above. Headless Chrome loaded the live app (no login) and passed **28/28 checks**: page title; all 7 sections; 12 metrics; 7 Apache ECharts charts; 10 dataframes; delivered orders `1,73,726`; night share `16.89%`; net GMV `₹9,51,21,024`; AOV `₹558.37`; variable contribution/order `₹86.60`; on-time `68.90%`; validated day `₹94.88` vs night variable `₹45.87` / fully loaded `−₹24.36`; Hyderabad `−₹54.67`; experiment `42,000` assigned (`20,902` control / `21,098` free), `13,589` / `15,754` night orders, `33,032` zero-order customers, `+14.85%` lift, `+0.35 pp` conversion difference, `−₹12.73` variable contribution/user, weekly fade `+36.57%` to `−0.03%`; and no runtime errors or tracebacks.
+- **Hosting configuration:** Streamlit Community Cloud serves `app.py` from `main`; no Streamlit secrets or API keys are required. `cleaned_data/dashboard_orders.parquet` (~6.4 MB) and the 10 validated CSV outputs are tracked on `main`.
 
-### Manual deployment steps (one-click, no secrets needed)
+### Redeployment / maintenance note
 
-1. Open `https://share.streamlit.io/` and sign in with GitHub.
-2. Choose **New app** → repository `adithya9262/zippto-night-owl` → branch `main` → main file path `app.py`.
-3. Select a supported Python version compatible with `requirements.txt` (locally validated on Python 3.14.4; if Cloud offers only 3.12/3.13, re-run `python validate_project.py` and the AppTest suite in that version).
-4. Click **Deploy** — no secrets or API keys are required.
-5. Open the resulting URL and verify: delivered orders `1,73,726`; night share `16.89%`; net GMV `₹9,51,21,024`; validated day/night `₹94.88` vs `−₹24.36`; Hyderabad `−₹54.67`; experiment `42,000` assigned, `+14.85%` lift, `−₹12.73` variable contribution/user.
-6. Confirm `cleaned_data/dashboard_orders.parquet` is present in GitHub (it is tracked, ~6.4 MB) if the app starts. If missing, `git push` the commit and redeploy.
+No manual deployment action is required for this submission. Any future push to `main` should be followed by re-running `python validate_project.py`, `python -m unittest discover -s tests -v`, and the live URL check in Section 4.
 
 ---
 
@@ -127,5 +132,6 @@ The submission focuses on the 12 required questions and the required dashboard, 
 
 - All validated numbers and metric definitions were preserved; no silent definition changes.
 - No data, SQL, query outputs, AI usage, Git history or deployment evidence was fabricated.
-- Source datasets and validated outputs were not overwritten by test or validation runs.
+- Source datasets and validated outputs were not overwritten by test or validation runs; full pipeline reproduction was verified in a temporary copy.
+- `README.md` and this checklist contain matching submission links and no obsolete dashboard URL.
 - Final commit SHA and push confirmation are reported in the hand-off response.
