@@ -57,7 +57,7 @@
 - Row-level cleaned outputs: `cleaned_data/cleaned_delivered_orders.csv`, `cleaned_refunds.csv`, `experiment_customer_results.csv`
 - Local environment/tooling: `.venv/`, `__pycache__/`, `backups/`, `app_backup.py`, `inspect_data.py`, `.agents/`, `.claude/`, `.streamlit/secrets.toml`, logs and scratch files
 
-**Unchanged validated outputs:** all 11 committed CSV outputs in `cleaned_data/` remain unchanged from the validated analysis.
+**Unchanged validated outputs:** all 10 committed CSV outputs (plus the dashboard parquet) in `cleaned_data/` remain unchanged from the validated analysis.
 
 ---
 
