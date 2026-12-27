@@ -3,11 +3,13 @@
 venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Secrets and local configuration
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 
 # Raw input datasets
 orders.csv
@@ -21,6 +23,15 @@ cleaned_data/cleaned_delivered_orders.csv
 cleaned_data/cleaned_refunds.csv
 cleaned_data/experiment_customer_results.csv
 
-# Temporary files
+# Local backups, tooling and scratch files
+backups/
+app_backup*.py
+.agents/
+.claude/
+*.log
 =
 .DS_Store
+
+# Note: cleaned_data/dashboard_orders.parquet is the compact (about 6 MB)
+# app artifact required by Streamlit Community Cloud. It is intentionally not
+# ignored, while raw and large row-level cleaned CSVs remain excluded.
